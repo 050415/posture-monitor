@@ -1,0 +1,172 @@
+.weekly-page {
+  background-color: #F8F7E4;
+  background-image: linear-gradient(180deg, #F8F7E4 0%, #ECF7F1 100%);
+}
+
+.weekly-header {
+  padding: 20rpx 4rpx 26rpx;
+}
+
+.report-period {
+  background: linear-gradient(135deg, #CDE7D4, #F8F7E4);
+}
+
+.period-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #29413E;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22rpx;
+  margin-bottom: 24rpx;
+}
+
+.summary-card {
+  background: #ffffff;
+  border-radius: 26rpx;
+  padding: 28rpx 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(41, 65, 62, 0.08);
+  text-align: center;
+}
+
+.summary-number {
+  font-size: 50rpx;
+  font-weight: 800;
+  color: #72B09F;
+  margin-bottom: 8rpx;
+}
+
+.summary-number.small {
+  font-size: 28rpx;
+  line-height: 1.4;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #506765;
+}
+
+.type-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18rpx;
+  margin-bottom: 8rpx;
+}
+
+.type-name {
+  font-size: 27rpx;
+  color: #29413E;
+  font-weight: 600;
+}
+
+.type-count {
+  font-size: 25rpx;
+  color: #72B09F;
+  font-weight: 700;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: #EEF5EF;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #72B09F;
+}
+
+.voltage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16rpx;
+}
+
+.voltage-item {
+  background: #F8F7E4;
+  border-radius: 20rpx;
+  padding: 22rpx 10rpx;
+  text-align: center;
+}
+
+.voltage-value {
+  font-size: 32rpx;
+  color: #29413E;
+  font-weight: 800;
+  margin-bottom: 8rpx;
+}
+
+.voltage-label {
+  font-size: 22rpx;
+  color: #72B09F;
+}
+
+.analysis-card {
+  background: #ffffff;
+}
+
+.advice-card {
+  background: linear-gradient(135deg, #F8F7E4, #CDE7D4);
+}
+
+.paragraph {
+  font-size: 27rpx;
+  line-height: 46rpx;
+  color: #506765;
+}
+
+.improvement-card {
+  background: linear-gradient(135deg, #ffffff, #F8F7E4);
+}
+
+.improve-tag {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  color: #ffffff;
+  background: #72B09F;
+  font-weight: 700;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-bottom: 22rpx;
+}
+
+.compare-item {
+  background: #F8F7E4;
+  border-radius: 20rpx;
+  padding: 24rpx 10rpx;
+  text-align: center;
+}
+
+.compare-value {
+  font-size: 42rpx;
+  color: #29413E;
+  font-weight: 800;
+  margin-bottom: 8rpx;
+}
+
+.compare-label {
+  font-size: 23rpx;
+  color: #72B09F;
+}
+
+.voltage-compare {
+  background: #ECF7F1;
+  border-radius: 18rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 20rpx;
+  font-size: 25rpx;
+  color: #506765;
+  line-height: 42rpx;
+}

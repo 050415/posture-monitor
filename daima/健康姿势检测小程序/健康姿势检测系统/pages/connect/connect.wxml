@@ -1,0 +1,57 @@
+<view class="page connect-page">
+
+<view class="connect-header">
+  <view>
+    <view class="title">设备连接</view>
+    <view class="text-light">连接蓝牙采集模块，接收姿态数据</view>
+  </view>
+
+  <view class="status-pill {{connected ? 'running' : 'stopped'}}">
+    {{connected ? '已连接' : '未连接'}}
+  </view>
+</view>
+
+<view class="card">
+  <view class="sub-title">当前连接状态</view>
+
+  <block wx:if="{{connected}}">
+    <view class="row">设备名：{{connectedDeviceName}}</view>
+    <view class="row">设备ID：{{connectedDeviceId}}</view>
+  </block>
+
+  <block wx:else>
+    <view class="text-light">当前未连接设备</view>
+  </block>
+</view>
+
+<button class="btn-main" bindtap="openBluetooth">打开蓝牙</button>
+<button class="btn-main" bindtap="startSearch">搜索设备</button>
+<button class="btn-light" bindtap="startNotify">开始接收数据</button>
+<button class="btn-danger" bindtap="disconnectDevice">断开连接</button>
+
+<view class="card">
+  <view class="sub-title">搜索结果</view>
+
+  <block wx:if="{{deviceList.length > 0}}">
+    <block wx:for="{{deviceList}}" wx:key="deviceId">
+      <view class="device-item"
+        bindtap="connectDevice"
+        data-id="{{item.deviceId}}"
+        data-name="{{item.name}}">
+
+        <view>
+          <view class="device-name">{{item.name || '未知设备'}}</view>
+          <view class="text-light">信号强度：{{item.RSSI}}</view>
+        </view>
+
+        <view class="connect-btn">连接</view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="empty-box">暂无设备，请点击搜索</view>
+  </block>
+</view>
+
+</view>

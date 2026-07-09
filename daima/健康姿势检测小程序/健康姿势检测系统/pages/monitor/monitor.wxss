@@ -1,0 +1,312 @@
+.monitor-page {
+  background-color: #F8F7E4;
+  background-image: linear-gradient(180deg, #F8F7E4 0%, #ECF7F1 100%);
+}
+
+/* 顶部标题区域 */
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 26rpx;
+  padding: 18rpx 4rpx 0;
+}
+
+.status-pill {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.running {
+  background: #CDE7D4;
+  color: #29413E;
+}
+
+.stopped {
+  background: #FFF4DF;
+  color: #D99025;
+}
+
+/* 顶部状态提示条 */
+.alert-bar {
+  padding: 20rpx 24rpx;
+  border-radius: 22rpx;
+  margin-bottom: 24rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 22rpx rgba(41, 65, 62, 0.08);
+}
+
+.alert-normal {
+  background: #DDF5E8;
+  color: #29413E;
+}
+
+.alert-danger {
+  background: #FFE6E1;
+  color: #E5533D;
+}
+
+.alert-wait {
+  background: #FFF4DF;
+  color: #D99025;
+}
+
+/* 卡片头部 */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.mini-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #CDE7D4;
+  color: #29413E;
+}
+
+/* 用户资料 */
+.user-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  background: #CDE7D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-right: 22rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+/* 自动刷新按钮 */
+.control-row {
+  margin-bottom: 24rpx;
+}
+
+.half-btn {
+  width: 100%;
+}
+
+/* 姿态评测结果 */
+.result-card {
+  background: linear-gradient(180deg, #ffffff 0%, #F7FCF9 100%);
+}
+
+.risk-tag {
+  border: 2rpx solid;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.result-main {
+  padding: 8rpx 0;
+}
+
+.posture-name {
+  font-size: 40rpx;
+  color: #29413E;
+  font-weight: 800;
+  margin-bottom: 18rpx;
+}
+
+/* AI建议卡片 */
+.ai-card {
+  margin-top: 20rpx;
+  background: linear-gradient(135deg, #F8F7E4, #CDE7D4);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(114, 176, 159, 0.12);
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.ai-icon {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: #72B09F;
+  color: #ffffff;
+  text-align: center;
+  line-height: 54rpx;
+  font-size: 23rpx;
+  font-weight: bold;
+  margin-right: 16rpx;
+}
+
+.ai-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #29413E;
+}
+
+.ai-content {
+  font-size: 27rpx;
+  line-height: 44rpx;
+  color: #506765;
+}
+
+/* 3D模型入口 */
+.model-entry-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #CDE7D4, #F8F7E4);
+  border: 2rpx solid #CDE7D4;
+}
+
+.model-entry-left {
+  display: flex;
+  align-items: center;
+}
+
+.model-icon {
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 50%;
+  background: #72B09F;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  margin-right: 22rpx;
+}
+
+.model-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #29413E;
+  margin-bottom: 6rpx;
+}
+
+.model-desc {
+  font-size: 24rpx;
+  color: #506765;
+}
+
+.model-arrow {
+  font-size: 56rpx;
+  color: #72B09F;
+  font-weight: 300;
+}
+
+/* 姿态图片可视化 */
+.visual-card {
+  overflow: hidden;
+}
+
+.body-box {
+  position: relative;
+  width: 330rpx;
+  height: 540rpx;
+  margin: 0 auto;
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F8F7E4, #ffffff);
+  border: 2rpx solid #CDE7D4;
+}
+
+.body-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 图片异常点 */
+.alert-point {
+  position: absolute;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  z-index: 10;
+  border: 6rpx solid #ffffff;
+  box-shadow: 0 0 0 12rpx rgba(229, 83, 61, 0.12), 0 0 22rpx rgba(229, 83, 61, 0.45);
+  animation: pulsePoint 1.2s infinite;
+}
+
+/* 正常点 */
+.normal-point {
+  animation: none;
+  box-shadow: 0 0 0 10rpx rgba(114, 176, 159, 0.15), 0 0 18rpx rgba(114, 176, 159, 0.38);
+}
+
+/* 图片异常标签 */
+.point-label {
+  position: absolute;
+  font-size: 23rpx;
+  color: #29413E;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 5rpx 16rpx;
+  border-radius: 999rpx;
+  z-index: 10;
+  border: 1rpx solid #CDE7D4;
+  font-weight: 700;
+}
+
+/* 异常点呼吸动画 */
+@keyframes pulsePoint {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: scale(1.28);
+    opacity: 0.66;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+/* ESP32原始数据 */
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.data-item {
+  background: #F8F7E4;
+  border-radius: 18rpx;
+  padding: 18rpx;
+}
+
+.data-label {
+  font-size: 22rpx;
+  color: #72B09F;
+  margin-bottom: 6rpx;
+}
+
+.data-value {
+  font-size: 26rpx;
+  color: #29413E;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* 调试信息，可保留也可删除 */
+.debug-card {
+  background: #fffbea;
+  border: 2rpx dashed #D99025;
+}

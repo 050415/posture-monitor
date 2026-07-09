@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"name": "00_basic",
+			"path": "."
+		}
+	],
+	"settings": {
+		"C_Cpp.intelliSenseEngine": "default",
+		"idf.openOcdConfigs": [
+			"board/esp32-wrover-kit-3.3v.cfg"
+		],
+		"idf.portWin": "COM18",
+		"idf.customExtraVars": {
+			"IDF_TARGET": "esp32"
+		},
+		"idf.currentSetup": "D:/Espressif2/frameworks/esp-idf-v5.4.3/"
+	}
+}

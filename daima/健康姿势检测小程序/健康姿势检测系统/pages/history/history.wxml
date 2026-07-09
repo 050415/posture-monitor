@@ -1,0 +1,49 @@
+<view class="page history-page">
+
+<view class="history-header">
+  <view class="title">历史异常记录</view>
+  <view class="text-light">自动记录异常姿态检测数据</view>
+</view>
+
+<button class="btn-main" bindtap="goWeeklyReport">
+  生成周报告
+</button>
+
+<button class="btn-light" bindtap="clearHistory">
+  清空历史记录
+</button>
+
+<block wx:if="{{historyList.length > 0}}">
+  <block wx:for="{{historyList}}" wx:key="id">
+    <view class="history-card">
+
+      <view class="history-top">
+        <view class="posture-name">{{item.postureText}}</view>
+
+        <text wx:if="{{item.riskLevel === '高风险'}}" class="risk high">高风险</text>
+        <text wx:elif="{{item.riskLevel === '中风险'}}" class="risk mid">中风险</text>
+        <text wx:else class="risk low">低风险</text>
+      </view>
+
+      <view class="row">姓名：{{item.name}}</view>
+      <view class="row">年龄：{{item.age}}</view>
+      <view class="row">性别：{{item.gender}}</view>
+
+      <view class="row">建议：{{item.suggestion}}</view>
+
+      <view class="row">压电电压：{{item.piezo_v}} V</view>
+      <view class="row">原始消息：{{item.msg}}</view>
+
+      <view class="time">时间：{{item.time}}</view>
+
+    </view>
+  </block>
+</block>
+
+<block wx:else>
+  <view class="card empty">
+    暂无历史记录
+  </view>
+</block>
+
+</view>

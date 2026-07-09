@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/monitor/monitor",
+    "pages/history/history",
+    "pages/connect/connect",
+    "pages/model3d/model3d",
+    "pages/weeklyReport/weeklyReport"
+  ],
+  "window": {
+    "navigationBarTitleText": "人体姿态监测系统",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTextStyle": "white"
+  }
+}

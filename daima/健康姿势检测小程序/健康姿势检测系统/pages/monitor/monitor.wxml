@@ -1,0 +1,186 @@
+<view class="page monitor-page">
+
+<!-- 顶部标题区域 -->
+<view class="monitor-header">
+  <view>
+    <view class="title">人体姿态检测</view>
+    <view class="text-light">实时接收传感数据并评估姿态状态</view>
+  </view>
+
+  <view class="status-pill {{autoRunning ? 'running' : 'stopped'}}">
+    {{autoRunning ? '监测中' : '已暂停'}}
+  </view>
+</view>
+
+<!-- 状态提示条 -->
+<view wx:if="{{realData}}" class="alert-bar {{isAbnormal ? 'alert-danger' : 'alert-normal'}}">
+  {{alertText}}
+</view>
+
+<view wx:else class="alert-bar alert-wait">
+  等待设备数据，请先连接设备并开启接收
+</view>
+
+<!-- 当前用户资料 -->
+<view class="card">
+  <view class="card-head">
+    <view class="sub-title">当前用户资料</view>
+    <view class="mini-tag">Profile</view>
+  </view>
+
+  <block wx:if="{{profile}}">
+    <view class="user-row">
+      <view class="user-avatar">👤</view>
+
+      <view class="user-info">
+        <view class="row">姓名：{{profile.name}}</view>
+        <view class="row">年龄：{{profile.age}}</view>
+        <view class="row">性别：{{profile.gender}}</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="text-light">未读取到用户资料，请先去填写资料。</view>
+  </block>
+</view>
+
+<!-- 自动刷新按钮 -->
+<view class="control-row">
+  <button wx:if="{{!autoRunning}}" class="btn-main half-btn" bindtap="startAutoRefresh">
+    开始自动刷新
+  </button>
+
+  <button wx:if="{{autoRunning}}" class="btn-light half-btn" bindtap="stopAutoRefresh">
+    停止自动刷新
+  </button>
+</view>
+
+<!-- 姿态评测结果 -->
+<view class="card result-card">
+  <view class="card-head">
+    <view class="sub-title">姿态评测结果</view>
+
+    <text class="risk-tag" style="color: {{riskColor}}; border-color: {{riskColor}};">
+      {{riskLevel || '待检测'}}
+    </text>
+  </view>
+
+  <block wx:if="{{realData}}">
+    <view class="result-main">
+      <view class="posture-name">{{postureText}}</view>
+
+      <view class="ai-card">
+        <view class="ai-header">
+          <text class="ai-icon">AI</text>
+          <text class="ai-title">智能姿态建议</text>
+        </view>
+
+        <view class="ai-content">
+          <text wx:if="{{aiLoading}}">AI正在优化建议内容，请稍候...</text>
+          <text wx:else>{{suggestion}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="text-light">当前还没有接收到实时数据。</view>
+  </block>
+</view>
+
+<!-- 3D人体模型入口 -->
+<view class="card model-entry-card" bindtap="go3DModel">
+  <view class="model-entry-left">
+    <view class="model-icon">🧍</view>
+
+    <view>
+      <view class="model-title">3D人体模型</view>
+      <view class="model-desc">查看当前姿态对应的三维人体状态</view>
+    </view>
+  </view>
+
+  <view class="model-arrow">›</view>
+</view>
+
+<!-- 图片姿态可视化 -->
+<view class="card visual-card">
+  <view class="card-head">
+    <view class="sub-title">姿态可视化</view>
+    <view class="mini-tag">Visual</view>
+  </view>
+
+  <view class="body-box">
+    <image class="body-img" src="/images/body.png" mode="aspectFit"></image>
+
+    <!-- 正常姿态 -->
+    <block wx:if="{{realData && realData.msg === 'normal'}}">
+      <view class="alert-point normal-point" style="top: 430rpx; left: 145rpx; background: #72B09F;"></view>
+      <view class="point-label" style="top: 475rpx; left: 122rpx;">正常</view>
+    </block>
+
+    <!-- 头前倾：颈部一个点 -->
+    <block wx:if="{{realData && realData.msg === 'head_forward'}}">
+      <view class="alert-point" style="top: 88rpx; left: 145rpx; background: #D99025;"></view>
+      <view class="point-label" style="top: 132rpx; left: 118rpx;">头前倾</view>
+    </block>
+
+    <!-- 驼背 / 胸椎后凸：胸背部一个点 -->
+    <block wx:if="{{realData && realData.msg === 'hunchback'}}">
+      <view class="alert-point" style="top: 188rpx; left: 145rpx; background: #E5533D;"></view>
+      <view class="point-label" style="top: 232rpx; left: 100rpx;">胸背部</view>
+    </block>
+
+    <!-- 高低肩：左右肩两个点 -->
+    <block wx:if="{{realData && realData.msg === 'uneven_shoulders'}}">
+      <view class="alert-point" style="top: 148rpx; left: 92rpx; background: #E5533D;"></view>
+      <view class="alert-point" style="top: 174rpx; left: 198rpx; background: #E5533D;"></view>
+      <view class="point-label" style="top: 220rpx; left: 112rpx;">高低肩</view>
+    </block>
+
+    <!-- 左右不对称 / 侧偏趋势：躯干左右两个点 -->
+    <block wx:if="{{realData && realData.msg === 'lateral_bias'}}">
+      <view class="alert-point" style="top: 230rpx; left: 106rpx; background: #E5533D;"></view>
+      <view class="alert-point" style="top: 315rpx; left: 188rpx; background: #E5533D;"></view>
+      <view class="point-label" style="top: 365rpx; left: 80rpx;">左右不对称</view>
+    </block>
+  </view>
+</view>
+
+<!-- ESP32原始数据 -->
+<view class="card data-card">
+  <view class="card-head">
+    <view class="sub-title">ESP32 原始数据</view>
+    <view class="mini-tag">Raw</view>
+  </view>
+
+  <block wx:if="{{realData}}">
+    <view class="data-grid">
+      <view class="data-item">
+        <view class="data-label">序号</view>
+        <view class="data-value">{{realData.seq}}</view>
+      </view>
+
+      <view class="data-item">
+        <view class="data-label">姿态编号</view>
+        <view class="data-value">{{realData.posture}}</view>
+      </view>
+
+      <view class="data-item">
+        <view class="data-label">原始消息</view>
+        <view class="data-value">{{realData.msg}}</view>
+      </view>
+
+      <view class="data-item">
+        <view class="data-label">压电电压</view>
+        <view class="data-value">{{realData.piezo_v}} V</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="text-light">暂无原始数据</view>
+  </block>
+</view>
+
+</view>

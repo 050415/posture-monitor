@@ -1,0 +1,106 @@
+<view class="page weekly-page">
+
+<view class="weekly-header">
+  <view>
+    <view class="title">人体姿态周报告</view>
+    <view class="text-light">基于近7天异常记录自动生成</view>
+  </view>
+</view>
+
+<view class="card report-period">
+  <view class="sub-title">统计周期</view>
+  <view class="period-text">{{report.startDate}} 至 {{report.endDate}}</view>
+</view>
+
+<view class="summary-grid">
+  <view class="summary-card">
+    <view class="summary-number">{{report.total}}</view>
+    <view class="summary-label">异常总次数</view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-number small">{{report.mainType}}</view>
+    <view class="summary-label">主要异常姿态</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="sub-title">异常类型分布</view>
+
+  <block wx:for="{{typeList}}" wx:key="key">
+    <view class="type-row">
+      <view class="type-name">{{item.name}}</view>
+      <view class="type-count">{{item.count}} 次</view>
+    </view>
+
+    <view class="bar-bg">
+      <view
+        class="bar-fill"
+        style="width: {{item.percentText}};"
+      ></view>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <view class="sub-title">传感数据概况</view>
+
+  <view class="voltage-grid">
+    <view class="voltage-item">
+      <view class="voltage-value">{{report.avgVoltage}}</view>
+      <view class="voltage-label">平均电压/V</view>
+    </view>
+
+    <view class="voltage-item">
+      <view class="voltage-value">{{report.maxVoltage}}</view>
+      <view class="voltage-label">最高电压/V</view>
+    </view>
+
+    <view class="voltage-item">
+      <view class="voltage-value">{{report.minVoltage}}</view>
+      <view class="voltage-label">最低电压/V</view>
+    </view>
+  </view>
+</view>
+
+<view class="card analysis-card">
+  <view class="sub-title">综合分析</view>
+  <view class="paragraph">{{report.summary}}</view>
+</view>
+
+<view class="card improvement-card">
+  <view class="card-head">
+    <view class="sub-title">调整后改善情况</view>
+    <view class="improve-tag">{{report.improvementStatus}}</view>
+  </view>
+
+  <view class="compare-grid">
+    <view class="compare-item">
+      <view class="compare-value">{{report.earlyCount}}</view>
+      <view class="compare-label">前半周异常次数</view>
+    </view>
+
+    <view class="compare-item">
+      <view class="compare-value">{{report.lateCount}}</view>
+      <view class="compare-label">后半周异常次数</view>
+    </view>
+  </view>
+
+  <view class="voltage-compare">
+    <view>前半周平均电压：{{report.earlyAvgVoltage}} V</view>
+    <view>后半周平均电压：{{report.lateAvgVoltage}} V</view>
+  </view>
+
+  <view class="paragraph">{{report.improvementText}}</view>
+</view>
+
+<view class="card advice-card">
+  <view class="sub-title">改善建议</view>
+  <view class="paragraph">{{report.advice}}</view>
+</view>
+
+<button class="btn-main" bindtap="copyReport">
+  复制周报告内容
+</button>
+
+</view>

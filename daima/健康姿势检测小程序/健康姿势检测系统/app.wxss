@@ -1,0 +1,71 @@
+page {
+  background: #F8F7E4;
+  color: #29413E;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #F8F7E4 0%, #F4FAF6 100%);
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 10rpx 28rpx rgba(41, 65, 62, 0.08);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #29413E;
+}
+
+.sub-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #29413E;
+  margin-bottom: 18rpx;
+}
+
+.text-light {
+  color: #72B09F;
+  font-size: 25rpx;
+}
+
+.row {
+  margin-bottom: 12rpx;
+  color: #29413E;
+}
+
+.btn-main {
+  background: #72B09F;
+  color: #ffffff;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.btn-light {
+  background: #CDE7D4;
+  color: #29413E;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #ffffff;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}

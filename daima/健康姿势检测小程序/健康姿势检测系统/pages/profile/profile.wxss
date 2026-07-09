@@ -1,0 +1,177 @@
+.profile-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F8F7E4 0%, #ECF7F1 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.top-bg {
+  position: absolute;
+  left: -120rpx;
+  top: -160rpx;
+  width: 560rpx;
+  height: 560rpx;
+  border-radius: 50%;
+  background: #CDE7D4;
+  opacity: 0.65;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 54rpx 42rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 36rpx;
+}
+
+.title {
+  font-size: 46rpx;
+  font-weight: 800;
+  color: #29413E;
+  margin-bottom: 10rpx;
+}
+
+.desc {
+  font-size: 27rpx;
+  color: #72B09F;
+}
+
+.avatar-box {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  margin: 20rpx auto 38rpx;
+}
+
+.avatar {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #CDE7D4, #98CDBC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70rpx;
+  box-shadow: 0 12rpx 30rpx rgba(41, 65, 62, 0.12);
+}
+
+.avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 4rpx;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: #29413E;
+  color: #ffffff;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 32rpx;
+  padding: 34rpx 30rpx;
+  box-shadow: 0 12rpx 34rpx rgba(41, 65, 62, 0.08);
+  margin-bottom: 28rpx;
+}
+
+.field-label {
+  font-size: 26rpx;
+  color: #506765;
+  margin-bottom: 12rpx;
+  margin-left: 4rpx;
+}
+
+.input-box {
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #F8F7E4;
+  border: 2rpx solid #CDE7D4;
+  border-radius: 20rpx;
+  padding: 0 26rpx;
+  box-sizing: border-box;
+  color: #29413E;
+  font-size: 29rpx;
+  margin-bottom: 28rpx;
+}
+
+.gender-row {
+  display: flex;
+  gap: 22rpx;
+}
+
+.gender-card {
+  flex: 1;
+  height: 150rpx;
+  border-radius: 26rpx;
+  background: #F8F7E4;
+  border: 2rpx solid #CDE7D4;
+  color: #72B09F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.gender-active {
+  background: linear-gradient(135deg, #72B09F, #98CDBC);
+  color: #ffffff;
+  border-color: #72B09F;
+  box-shadow: 0 10rpx 24rpx rgba(114, 176, 159, 0.26);
+}
+
+.gender-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.preview-card {
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(41, 65, 62, 0.06);
+  margin-bottom: 44rpx;
+}
+
+.preview-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #29413E;
+  margin-bottom: 18rpx;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #EEF5EF;
+  color: #506765;
+  font-size: 27rpx;
+}
+
+.preview-row:last-child {
+  border-bottom: none;
+}
+
+.preview-row text:last-child {
+  color: #29413E;
+  font-weight: 700;
+}
+
+.save-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #72B09F, #98CDBC);
+  color: #ffffff;
+  font-size: 31rpx;
+  font-weight: 700;
+  box-shadow: 0 14rpx 32rpx rgba(114, 176, 159, 0.30);
+}

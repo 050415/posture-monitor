@@ -1,0 +1,3 @@
+<view class="model-page">
+  <web-view src="{{url}}"></web-view>
+</view>

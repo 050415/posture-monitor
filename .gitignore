@@ -1,0 +1,42 @@
+# Build artifacts
+build/
+*.o
+*.elf
+*.bin
+*.map
+*.a
+*.ninja
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+
+# ESP-IDF managed components
+managed_components/
+sdkconfig.old
+
+# Large binary files
+*.mp4
+*.avi
+*.mov
+*.rar
+*.zip
+*.7z
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.docx

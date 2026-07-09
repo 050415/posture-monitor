@@ -1,0 +1,81 @@
+<view class="profile-page">
+
+<view class="top-bg"></view>
+
+<view class="content">
+
+  <view class="header">
+    <view class="title">完善资料</view>
+    <view class="desc">填写基础信息，便于生成姿态检测记录</view>
+  </view>
+
+  <view class="avatar-box">
+    <view class="avatar">
+      👤
+    </view>
+    <view class="avatar-edit">✎</view>
+  </view>
+
+  <view class="form-card">
+    <view class="field-label">姓名</view>
+    <input
+      class="input-box"
+      placeholder="请输入姓名"
+      value="{{name}}"
+      bindinput="onNameInput"
+    />
+
+    <view class="field-label">年龄</view>
+    <input
+      class="input-box"
+      placeholder="请输入年龄"
+      type="number"
+      value="{{age}}"
+      bindinput="onAgeInput"
+    />
+
+    <view class="field-label">性别</view>
+
+    <view class="gender-row">
+      <view
+        class="gender-card {{genderIndex === 0 ? 'gender-active' : ''}}"
+        bindtap="chooseGender"
+        data-index="0"
+      >
+        <view class="gender-icon">👨</view>
+        <view>男</view>
+      </view>
+
+      <view
+        class="gender-card {{genderIndex === 1 ? 'gender-active' : ''}}"
+        bindtap="chooseGender"
+        data-index="1"
+      >
+        <view class="gender-icon">👩</view>
+        <view>女</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="preview-card">
+    <view class="preview-title">当前填写结果</view>
+    <view class="preview-row">
+      <text>姓名</text>
+      <text>{{name || '未填写'}}</text>
+    </view>
+    <view class="preview-row">
+      <text>年龄</text>
+      <text>{{age || '未填写'}}</text>
+    </view>
+    <view class="preview-row">
+      <text>性别</text>
+      <text>{{genderOptions[genderIndex]}}</text>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="saveProfile">
+    保存资料
+  </button>
+
+</view>
+</view>
